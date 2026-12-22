@@ -1,19 +1,19 @@
 import { prisma } from "../config/prisma.js";
 
 export class ExcursoesRepository {
-    constructor(locaisRepo) {
-        this.locaisRepo = locaisRepo;
+    constructor(ExcursoesRepo) {
+        this.ExcursoesRepo = ExcursoesRepo;
     }
 
     async listar() {
-        return prisma.local.findMany({ include: { agencia: true } });
+        return prisma.excursao.findMany({ include: { agencia: true } });
     }
 
-    async buscarPorId() {
-        return prisma.local.findUnique({ where: { id } });
+    async buscarPorId(id) {
+        return prisma.excursao.findUnique({ where: { id } });
     }
 
     async criar(dados) {
-        return prisma.local.create({ dados: dados });
+        return prisma.excursao.create({ data: dados });
     }
 }

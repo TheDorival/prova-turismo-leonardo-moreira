@@ -1,19 +1,19 @@
 import { prisma } from "../config/prisma.js";
 
 export class AgenciasRepository {
-    constructor(locaisRepo) {
-        this.locaisRepo = locaisRepo;
+    constructor(agenciasRepo) {
+        this.agenciasRepo = agenciasRepo;
     }
 
     async listar() {
-        return prisma.local.findMany();
+        return prisma.agencia.findMany();
     }
 
-    async buscarPorId() {
-        return prisma.local.findUnique({ where: { id } });
+    async buscarPorId(id) {
+        return prisma.agencia.findUnique({ where: { id } });
     }
 
     async criar(dados) {
-        return prisma.local.create({ dados: dados });
+        return prisma.agencia.create({ data: dados });
     }
 }

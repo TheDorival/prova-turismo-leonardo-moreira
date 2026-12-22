@@ -20,6 +20,6 @@
     "express-ejs-layouts": "^2.5.1"
   },
   "devDependencies": {
-    "prisma": "^8.0.0-rc.46"
+    "prisma": "^7.10.1"
   }
 }

@@ -4,10 +4,25 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "sqlite"
+}
+
+model Agencia {
+  id  Int @id @default(autoincrement())
+  nome  String
+  cidade  String
+  excursoes Excursao[]
+}
+
+model Excursao {
+  id  Int @id @default(autoincrement())
+  destino String
+  data  String
+  vagas Int
+  agenciaId Int
+  agencia Agencia @relation(fields: [agenciaId], references: [id])
 }

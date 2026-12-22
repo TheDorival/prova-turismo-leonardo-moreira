@@ -1,0 +1,34 @@
+<h1>Excursões</h1>
+
+<% if (excursoes.length===0) { %>
+    <p>Nenhuma excursão cadastrada.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Destino</th>
+                    <th>Data</th>
+                    <th>Vagas</th>
+                    <th>Agência</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% excursoes.forEach((excursao)=> { %>
+                    <tr>
+                        <td>
+                            <%= excursao.destino %>
+                        </td>
+                        <td>
+                            <%= excursao.data %>
+                        </td>
+                        <td>
+                            <%= excursao.vagas %>
+                        </td>
+                        <td>
+                            <%= excursao.agencia.nome %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+        <% } %>

@@ -20,3 +20,6 @@ router.post("/api/agencias", validarAgencia, agenciasController.criar);
 
 router.get("/api/excursoes", excursoesController.listar);
 router.post("/api/excursoes", validarExcursao, excursoesController.criar);
+
+router.get("/", (req, res) => res.redirect("/excursoes"));
+router.get("/excursoes", excursoesController.pagina);

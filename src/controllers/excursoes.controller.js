@@ -10,4 +10,9 @@ export class ExcursoesController {
     criar = async (req, res) => {
         res.status(201).json(await this.excursoesService.criar(req.body));
     };
+
+    pagina = async (req, res) => {
+        const excursoes = await this.excursoesService.listar();
+        res.render("excursoes/index", { titulo: "Excursões", excursoes });
+    };
 }

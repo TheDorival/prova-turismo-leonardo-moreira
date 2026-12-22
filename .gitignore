@@ -1,3 +1,14 @@
 node_modules
 
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Client gerado pelo Prisma
+/generated/prisma
 /src/generated/prisma
+
+# Banco SQLite local
+*.db
+*.db-journal
